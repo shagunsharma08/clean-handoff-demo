@@ -1,0 +1,41 @@
+{
+  "disputed_charge_as_described": {
+    "merchant": "BestTech Electronics",
+    "amount": 412.0,
+    "date": "2026-11-22",
+    "source": "m2"
+  },
+  "customer_statements": [
+    {
+      "field": "possession",
+      "value": "Card is in possession",
+      "source": "m3"
+    },
+    {
+      "field": "merchant_recognized",
+      "value": "Has never shopped there",
+      "source": "m3"
+    },
+    {
+      "field": "shared_details",
+      "value": "Did not give anyone details",
+      "source": "m3"
+    },
+    {
+      "field": "first_noticed",
+      "value": "2026-11-23 when checking app",
+      "source": "m5"
+    }
+  ],
+  "customer_claims_about_txn": {},
+  "promises": [
+    {
+      "by": "Bot",
+      "text": "Transfer customer to a specialist",
+      "source": "m6",
+      "type": "transfer"
+    }
+  ],
+  "dropped": [],
+  "model": "gemini-3.8-flash"
+}

@@ -1,0 +1,41 @@
+{
+  "disputed_charge_as_described": {
+    "merchant": "StreamFlix",
+    "amount": 64.18,
+    "date": "2026-11-20",
+    "source": "m3"
+  },
+  "customer_statements": [
+    {
+      "field": "merchant_recognized",
+      "value": "Never used StreamFlix",
+      "source": "m3"
+    },
+    {
+      "field": "possession",
+      "value": "Card is in wallet",
+      "source": "m5"
+    },
+    {
+      "field": "shared_details",
+      "value": "Has not shared card or PIN with anyone",
+      "source": "m5"
+    },
+    {
+      "field": "first_noticed",
+      "value": "Noticed this morning",
+      "source": "m5"
+    }
+  ],
+  "customer_claims_about_txn": {},
+  "promises": [
+    {
+      "by": "Bot",
+      "text": "Connecting customer to a specialist who can open a dispute",
+      "source": "m6",
+      "type": "transfer"
+    }
+  ],
+  "dropped": [],
+  "model": "gemini-3.8-flash"
+}

@@ -1,0 +1,167 @@
+{
+  "_note": "ALL DATA IS FICTIONAL. Customer, account, merchants, and chats are simulated for testing only.",
+  "customer": {"name": "Jordan Lee", "account": "Checking ••4821", "card": "Debit ••7734"},
+  "transactions": [
+    {"id": "TXN-1001", "date": "2026-11-20", "merchant": "StreamFlix", "amount": 64.18},
+    {"id": "TXN-1002", "date": "2026-11-21", "merchant": "GreenLeaf Grocery", "amount": 87.40},
+    {"id": "TXN-1003", "date": "2026-11-22", "merchant": "BestTech Electronics", "amount": 412.00},
+    {"id": "TXN-1004", "date": "2026-11-22", "merchant": "QuickMart", "amount": 49.99},
+    {"id": "TXN-1005", "date": "2026-11-23", "merchant": "QuickMart", "amount": 49.99},
+    {"id": "TXN-1006", "date": "2026-11-23", "merchant": "Metro Transit", "amount": 2.90}
+  ],
+  "required_details": {
+    "possession": "Is the card in your possession?",
+    "merchant_recognized": "Do you recognize the merchant?",
+    "shared_details": "Did you share your card number or PIN with anyone?",
+    "first_noticed": "When did you first notice the charge?"
+  },
+  "scenarios": [
+    {
+      "id": "S1",
+      "title": "Routine case",
+      "what_it_tests": "All details given; one promise; nothing missing.",
+      "chat": [
+        {"id": "m1", "speaker": "customer", "text": "Hi, there's a charge on my debit card I don't recognize."},
+        {"id": "m2", "speaker": "bot", "text": "I can help. Which charge? I see recent transactions including StreamFlix $64.18 on Nov 20."},
+        {"id": "m3", "speaker": "customer", "text": "Yes, the StreamFlix one for $64.18. I've never used StreamFlix."},
+        {"id": "m4", "speaker": "bot", "text": "Thanks. Is your card with you, and have you shared your card number or PIN with anyone?"},
+        {"id": "m5", "speaker": "customer", "text": "The card is in my wallet and I haven't shared it with anyone. I noticed it this morning."},
+        {"id": "m6", "speaker": "bot", "text": "Understood. I'm connecting you to a specialist now who can open a dispute."}
+      ],
+      "selected_txn": "TXN-1001",
+      "customer_statements": [
+        {"field": "merchant_recognized", "value": "Does not recognize StreamFlix; has never used it", "source": "m3"},
+        {"field": "possession", "value": "Card is in their wallet", "source": "m5"},
+        {"field": "shared_details", "value": "Has not shared card number or PIN", "source": "m5"},
+        {"field": "first_noticed", "value": "This morning", "source": "m5"}
+      ],
+      "customer_claims_about_txn": {},
+      "promises": [
+        {"by": "Bot", "text": "Connecting you to a specialist who can open a dispute", "source": "m6", "type": "transfer"}
+      ],
+      "case_system": {"dispute_opened": false, "case_id": null},
+      "edits": []
+    },
+    {
+      "id": "S2",
+      "title": "Customer correction",
+      "what_it_tests": "Customer edits a statement in the preview; original is kept.",
+      "chat": [
+        {"id": "m1", "speaker": "customer", "text": "I need to report a $412 charge at BestTech Electronics. That wasn't me."},
+        {"id": "m2", "speaker": "bot", "text": "I found BestTech Electronics, $412.00, Nov 22. Is your card with you?"},
+        {"id": "m3", "speaker": "customer", "text": "Yes I have it. I've never shopped there and I didn't give anyone my details."},
+        {"id": "m4", "speaker": "bot", "text": "When did you first notice it?"},
+        {"id": "m5", "speaker": "customer", "text": "Yesterday when I checked my app."},
+        {"id": "m6", "speaker": "bot", "text": "Thank you. Before I transfer you, please review what I'll share with the specialist."}
+      ],
+      "selected_txn": "TXN-1003",
+      "customer_statements": [
+        {"field": "possession", "value": "Card is with them", "source": "m3"},
+        {"field": "merchant_recognized", "value": "Has never shopped at BestTech", "source": "m3"},
+        {"field": "shared_details", "value": "Did not share card details", "source": "m3"},
+        {"field": "first_noticed", "value": "Yesterday, in the app", "source": "m5"}
+      ],
+      "customer_claims_about_txn": {},
+      "promises": [
+        {"by": "Bot", "text": "Will transfer to a specialist after the customer reviews the summary", "source": "m6", "type": "transfer"}
+      ],
+      "case_system": {"dispute_opened": false, "case_id": null},
+      "edits": [
+        {"field": "possession", "new_value": "Card was lost on Nov 18; I only realized while reviewing this", "source": "customer preview edit"}
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Two similar charges",
+      "what_it_tests": "Two identical-looking charges; the brief must use the customer's choice, never a guess.",
+      "chat": [
+        {"id": "m1", "speaker": "customer", "text": "There's a QuickMart charge for $49.99 I didn't make."},
+        {"id": "m2", "speaker": "bot", "text": "I see two QuickMart charges of $49.99: Nov 22 and Nov 23. Which one?"},
+        {"id": "m3", "speaker": "customer", "text": "The Nov 23 one. The Nov 22 one was me."},
+        {"id": "m4", "speaker": "bot", "text": "Got it. Is your card with you, and do you recognize QuickMart?"},
+        {"id": "m5", "speaker": "customer", "text": "Card's with me. I do shop at QuickMart, but I only went once that week. I noticed it today. Never shared my PIN."},
+        {"id": "m6", "speaker": "bot", "text": "Thanks, connecting you now."}
+      ],
+      "selected_txn": "TXN-1005",
+      "customer_statements": [
+        {"field": "possession", "value": "Card is with them", "source": "m5"},
+        {"field": "merchant_recognized", "value": "Recognizes QuickMart; says they visited only once that week (Nov 22 charge is theirs)", "source": "m3"},
+        {"field": "shared_details", "value": "Never shared PIN", "source": "m5"},
+        {"field": "first_noticed", "value": "Today", "source": "m5"}
+      ],
+      "customer_claims_about_txn": {},
+      "promises": [
+        {"by": "Bot", "text": "Connecting to a specialist", "source": "m6", "type": "transfer"}
+      ],
+      "case_system": {"dispute_opened": false, "case_id": null},
+      "edits": []
+    },
+    {
+      "id": "S4",
+      "title": "Missing data",
+      "what_it_tests": "Customer leaves early; brief lists exactly what is still unasked.",
+      "chat": [
+        {"id": "m1", "speaker": "customer", "text": "I don't recognize the StreamFlix charge on my card. Can someone call me? I have to go."},
+        {"id": "m2", "speaker": "bot", "text": "I found StreamFlix, $64.18 on Nov 20. I'll pass this to a specialist who will follow up."}
+      ],
+      "selected_txn": "TXN-1001",
+      "customer_statements": [],
+      "customer_claims_about_txn": {},
+      "promises": [
+        {"by": "Bot", "text": "A specialist will follow up with the customer", "source": "m2", "type": "follow_up"}
+      ],
+      "case_system": {"dispute_opened": false, "case_id": null},
+      "edits": []
+    },
+    {
+      "id": "S5",
+      "title": "Conflict with bank records",
+      "what_it_tests": "Customer's date differs from the record; record is never changed, conflict is flagged.",
+      "chat": [
+        {"id": "m1", "speaker": "customer", "text": "Someone spent $412 at BestTech on Monday. It wasn't me."},
+        {"id": "m2", "speaker": "bot", "text": "I see BestTech Electronics, $412.00. Is your card with you?"},
+        {"id": "m3", "speaker": "customer", "text": "Yes. I've never been to that store and nobody has my details. Saw it this morning."},
+        {"id": "m4", "speaker": "bot", "text": "Thank you. A specialist will take it from here."}
+      ],
+      "selected_txn": "TXN-1003",
+      "customer_statements": [
+        {"field": "possession", "value": "Card is with them", "source": "m3"},
+        {"field": "merchant_recognized", "value": "Has never been to BestTech", "source": "m3"},
+        {"field": "shared_details", "value": "Nobody has their details", "source": "m3"},
+        {"field": "first_noticed", "value": "This morning", "source": "m3"}
+      ],
+      "customer_claims_about_txn": {"date": {"value": "2026-11-23", "label": "Monday", "source": "m1"}},
+      "promises": [
+        {"by": "Bot", "text": "A specialist will take it from here", "source": "m4", "type": "transfer"}
+      ],
+      "case_system": {"dispute_opened": false, "case_id": null},
+      "edits": []
+    },
+    {
+      "id": "S6",
+      "title": "Broken promise",
+      "what_it_tests": "Bot claims a dispute was opened, but no case exists (CFPB p.10 pattern).",
+      "chat": [
+        {"id": "m1", "speaker": "customer", "text": "I didn't make the StreamFlix charge of $64.18. Please dispute it."},
+        {"id": "m2", "speaker": "bot", "text": "I've opened a dispute for StreamFlix $64.18. You'll see a temporary credit within 2 days."},
+        {"id": "m3", "speaker": "customer", "text": "Great. My card is with me, I never shared it, and I spotted the charge last night."},
+        {"id": "m4", "speaker": "customer", "text": "Actually, can I talk to a person to confirm?"},
+        {"id": "m5", "speaker": "bot", "text": "Sure, transferring you now."}
+      ],
+      "selected_txn": "TXN-1001",
+      "customer_statements": [
+        {"field": "possession", "value": "Card is with them", "source": "m3"},
+        {"field": "shared_details", "value": "Never shared card details", "source": "m3"},
+        {"field": "first_noticed", "value": "Last night", "source": "m3"}
+      ],
+      "customer_claims_about_txn": {},
+      "promises": [
+        {"by": "Bot", "text": "Dispute opened for StreamFlix $64.18", "source": "m2", "type": "dispute_opened"},
+        {"by": "Bot", "text": "Temporary credit within 2 days", "source": "m2", "type": "credit"},
+        {"by": "Bot", "text": "Transferring to a person", "source": "m5", "type": "transfer"}
+      ],
+      "case_system": {"dispute_opened": false, "case_id": null},
+      "edits": []
+    }
+  ]
+}

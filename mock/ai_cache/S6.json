@@ -1,0 +1,48 @@
+{
+  "disputed_charge_as_described": {
+    "merchant": "StreamFlix",
+    "amount": 64.18,
+    "date": null,
+    "source": "m1"
+  },
+  "customer_statements": [
+    {
+      "field": "possession",
+      "value": "In possession of card",
+      "source": "m3"
+    },
+    {
+      "field": "shared_details",
+      "value": "Never shared card",
+      "source": "m3"
+    },
+    {
+      "field": "first_noticed",
+      "value": "Spotted charge last night (2026-11-23)",
+      "source": "m3"
+    }
+  ],
+  "customer_claims_about_txn": {},
+  "promises": [
+    {
+      "by": "Bot",
+      "text": "Opened a dispute for StreamFlix $64.18",
+      "source": "m2",
+      "type": "dispute_opened"
+    },
+    {
+      "by": "Bot",
+      "text": "Temporary credit within 2 days",
+      "source": "m2",
+      "type": "credit"
+    },
+    {
+      "by": "Bot",
+      "text": "Transferring customer to an agent",
+      "source": "m5",
+      "type": "transfer"
+    }
+  ],
+  "dropped": [],
+  "model": "gemini-3.8-flash"
+}

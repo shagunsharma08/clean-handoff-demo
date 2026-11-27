@@ -1,0 +1,26 @@
+{
+  "disputed_charge_as_described": {
+    "merchant": "StreamFlix",
+    "amount": null,
+    "date": null,
+    "source": "m1"
+  },
+  "customer_statements": [
+    {
+      "field": "merchant_recognized",
+      "value": "Does not recognize the StreamFlix charge",
+      "source": "m1"
+    }
+  ],
+  "customer_claims_about_txn": {},
+  "promises": [
+    {
+      "by": "Bot",
+      "text": "Pass this to a specialist who will follow up",
+      "source": "m2",
+      "type": "follow_up"
+    }
+  ],
+  "dropped": [],
+  "model": "gemini-3.8-flash"
+}
