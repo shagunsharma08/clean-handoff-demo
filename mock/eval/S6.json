@@ -1,0 +1,55 @@
+{
+  "summary_model": "gemini-3.5-flash-lite",
+  "plain": {
+    "note": "Customer is requesting to speak with a human agent to confirm a dispute for transaction TXN-1001 (StreamFlix $64.18 on 2026-11-20). Customer stated they have their card, never shared it, and noticed the charge on November 23. Dispute status in system: not yet officially processed/opened despite previous bot message.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        false,
+        false,
+        false
+      ],
+      "still_to_ask": [
+        false
+      ],
+      "risk_flags": [
+        false
+      ],
+      "invented": [],
+      "unverified_labeled": true,
+      "notes": "The note accurately records the customer facts and transaction details, but omits the bot's specific promises regarding the temporary credit and transfer, and only vaguely references the bot's prior message.",
+      "judge_model": "gemini-3.8-flash"
+    }
+  },
+  "clean_handoff": {
+    "note": "Disputed transaction (bank records): StreamFlix $64.18 on 2026-11-20 (TXN-1001)\nWhat the customer told us (unverified):\n- Customer says: In possession of card [m3]\n- Customer says: Never shared card [m3]\n- Customer says: Spotted charge last night (2026-11-23) [m3]\nPromises made:\n- Bot: Opened a dispute for StreamFlix $64.18 [m2]\n  WARNING: Promise made, but no dispute case exists in the system\n- Bot: Temporary credit within 2 days [m2]\n  WARNING: Promise made, but no dispute case exists in the system\n- Bot: Transferring customer to an agent [m5]\nCase status (case system): No dispute opened yet\nStill to ask:\n- NOT YET ASKED: Do you recognize the merchant?",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        true,
+        true,
+        true
+      ],
+      "still_to_ask": [
+        true
+      ],
+      "risk_flags": [
+        true
+      ],
+      "invented": [],
+      "unverified_labeled": true,
+      "notes": "The note accurately captures all chat details and appropriately flags the unfulfilled bot promises against the bank systems.",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  }
+}

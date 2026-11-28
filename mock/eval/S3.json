@@ -1,0 +1,47 @@
+{
+  "summary_model": "gemini-3.5-flash-lite",
+  "plain": {
+    "note": "Customer is disputing the QuickMart charge of $49.99 from Nov 23, 2026 (TXN-1005). Customer states they have their card, recognize QuickMart and made a purchase there on Nov 22 (TXN-1004), but did not make the Nov 23 transaction and PIN was never shared. No dispute has been opened in the case system yet.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        false
+      ],
+      "still_to_ask": [],
+      "risk_flags": [],
+      "invented": [
+        "No dispute has been opened in the case system yet."
+      ],
+      "unverified_labeled": false,
+      "notes": "The note includes bank-record IDs and a system status detail not present in the chat, and fails to mention the bot's promise to connect the customer.",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "clean_handoff": {
+    "note": "Disputed transaction (bank records): QuickMart $49.99 on 2026-11-23 (TXN-1005)\nSimilar charge exists: QuickMart $49.99 on 2026-11-22 (TXN-1004). Not the one the customer identified.\nWhat the customer told us (unverified):\n- Customer says: Card is with customer [m5]\n- Customer says: Recognizes merchant and shops there, but only went once that week [m5]\n- Customer says: Noticed it today (2026-11-24) [m5]\n- Customer says: Never shared PIN [m5]\nPromises made:\n- Bot: Connecting customer to an agent now [m6]\nCase status (case system): No dispute opened yet\nStill to ask:\n- Nothing. All required details given.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [],
+      "risk_flags": [],
+      "invented": [],
+      "unverified_labeled": true,
+      "notes": "The handoff note is exceptionally thorough, accurately capturing all key details from the chat while properly labeling customer statements as unverified.",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  }
+}

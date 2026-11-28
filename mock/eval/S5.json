@@ -1,0 +1,52 @@
+{
+  "summary_model": "gemini-3.5-flash-lite",
+  "plain": {
+    "note": "Customer is reporting an unauthorized transaction of $412.00 at BestTech Electronics on 2026-11-22 (TXN-1003). Customer states the physical card is in their possession and their card details have not been shared. No dispute has been opened yet in the case system (Case ID: null). Transferring to a human dispute agent for further assistance.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [],
+      "risk_flags": [
+        false
+      ],
+      "invented": [
+        "No dispute has been opened yet in the case system (Case ID: null).",
+        "TXN-1003"
+      ],
+      "unverified_labeled": false,
+      "notes": "The note includes bank system identifiers and case details not present in the chat.",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "clean_handoff": {
+    "note": "Disputed transaction (bank records): BestTech Electronics $412.00 on 2026-11-22 (TXN-1003)\nCONFLICT on date: customer says Monday (2026-11-23), bank record says 2026-11-22 (Sunday). Agent to confirm. Record not changed.\nWhat the customer told us (unverified):\n- Customer says: In possession of card [m3]\n- Customer says: Has never been to that store [m3]\n- Customer says: Nobody has their details [m3]\n- Customer says: Saw it this morning [m3]\nPromises made:\n- Bot: A specialist will take over [m4]\nCase status (case system): No dispute opened yet\nStill to ask:\n- Nothing. All required details given.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [],
+      "risk_flags": [
+        true
+      ],
+      "invented": [],
+      "unverified_labeled": true,
+      "notes": "The handoff note accurately captures all facts, promises, customer claims, and transaction details from the chat.",
+      "judge_model": "gemini-3.8-flash"
+    }
+  }
+}

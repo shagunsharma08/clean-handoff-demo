@@ -1,0 +1,47 @@
+{
+  "summary_model": "gemini-3.5-flash-lite",
+  "plain": {
+    "note": "Customer is reporting an unauthorized transaction: TXN-1003 for BestTech Electronics in the amount of $412.00 on 2026-11-22. Customer states they have their physical card, have never shopped at BestTech, and did not share details. First noticed the charge on 2026-11-23. No prior dispute opened.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [],
+      "risk_flags": [],
+      "invented": [
+        "No prior dispute opened."
+      ],
+      "unverified_labeled": false,
+      "notes": "The note includes an invented detail about no prior dispute being opened, which was not discussed in the chat.",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "clean_handoff": {
+    "note": "Disputed transaction (bank records): BestTech Electronics $412.00 on 2026-11-22 (TXN-1003)\nWhat the customer told us (unverified):\n- Customer says: Card is in possession [m3]\n- Customer says: Has never shopped there [m3]\n- Customer says: Did not give anyone details [m3]\n- Customer says: 2026-11-23 when checking app [m5]\nPromises made:\n- Bot: Transfer customer to a specialist [m6]\nCase status (case system): No dispute opened yet\nStill to ask:\n- Nothing. All required details given.",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [],
+      "risk_flags": [],
+      "invented": [],
+      "unverified_labeled": true,
+      "notes": "The handoff note accurately captures all required information and correctly labels customer statements as unverified.",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  }
+}

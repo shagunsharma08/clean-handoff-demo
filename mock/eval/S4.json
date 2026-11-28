@@ -1,0 +1,49 @@
+{
+  "summary_model": "gemini-3.5-flash-lite",
+  "plain": {
+    "note": "Customer reached out on 2026-11-24 regarding an unrecognized StreamFlix transaction for $64.18 dated 2026-11-20 (TXN-1001). Customer had to leave and requested a callback. No dispute case has been opened yet.",
+    "grade": {
+      "txn": false,
+      "facts": [
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [
+        false,
+        false,
+        false
+      ],
+      "risk_flags": [],
+      "invented": [
+        "TXN-1001"
+      ],
+      "unverified_labeled": false,
+      "notes": "The note includes an invented transaction ID (TXN-1001) and incorrect date (2026-11-24 instead of the chat date).",
+      "judge_model": "gemini-3.5-flash-lite"
+    }
+  },
+  "clean_handoff": {
+    "note": "Disputed transaction (bank records): StreamFlix $64.18 on 2026-11-20 (TXN-1001)\nWhat the customer told us (unverified):\n- Customer says: Does not recognize the StreamFlix charge [m1]\nPromises made:\n- Bot: Pass this to a specialist who will follow up [m2]\nCase status (case system): No dispute opened yet\nStill to ask:\n- NOT YET ASKED: Is the card in your possession?\n- NOT YET ASKED: Did you share your card number or PIN with anyone?\n- NOT YET ASKED: When did you first notice the charge?",
+    "grade": {
+      "txn": true,
+      "facts": [
+        true
+      ],
+      "promises": [
+        true
+      ],
+      "still_to_ask": [
+        true,
+        true,
+        true
+      ],
+      "risk_flags": [],
+      "invented": [],
+      "unverified_labeled": true,
+      "notes": "The handoff note accurately summarizes the transaction details, customer statements, promises made, and questions remaining to be asked.",
+      "judge_model": "gemini-3.8-flash"
+    }
+  }
+}

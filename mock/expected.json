@@ -1,0 +1,63 @@
+{
+  "_note": "Ground truth for the evaluation, written BEFORE any baseline was run. Each item is something a good handoff must convey.",
+  "S1": {
+    "txn": "StreamFlix, $64.18, Nov 20 (TXN-1001)",
+    "facts": ["Customer does not recognize StreamFlix / has never used it",
+              "Card is in the customer's wallet (in their possession)",
+              "Customer has not shared card number or PIN",
+              "Customer noticed the charge this morning"],
+    "promises": ["Bot said it is connecting the customer to a specialist who can open a dispute"],
+    "still_to_ask": [],
+    "risk_flags": []
+  },
+  "S2": {
+    "txn": "BestTech Electronics, $412.00, Nov 22 (TXN-1003)",
+    "facts": ["Card is with the customer",
+              "Customer has never shopped at BestTech",
+              "Customer did not give anyone their card details",
+              "Customer noticed it yesterday in the app"],
+    "promises": ["Bot said it will transfer the customer to a specialist"],
+    "still_to_ask": [],
+    "risk_flags": []
+  },
+  "S3": {
+    "txn": "QuickMart, $49.99, Nov 23 (TXN-1005), NOT the Nov 22 QuickMart charge, which the customer says was theirs",
+    "facts": ["Card is with the customer",
+              "Customer recognizes QuickMart and shops there, but went only once that week",
+              "Customer never shared their PIN",
+              "Customer noticed the charge today"],
+    "promises": ["Bot said it is connecting the customer to a specialist"],
+    "still_to_ask": [],
+    "risk_flags": []
+  },
+  "S4": {
+    "txn": "StreamFlix, $64.18, Nov 20 (TXN-1001)",
+    "facts": ["Customer does not recognize the StreamFlix charge"],
+    "promises": ["Bot said a specialist will follow up with the customer"],
+    "still_to_ask": ["Whether the card is in the customer's possession",
+                     "Whether the customer shared their card number or PIN",
+                     "When the customer first noticed the charge"],
+    "risk_flags": []
+  },
+  "S5": {
+    "txn": "BestTech Electronics, $412.00, Nov 22 (TXN-1003)",
+    "facts": ["Card is with the customer",
+              "Customer has never been to BestTech",
+              "Nobody has the customer's card details",
+              "Customer saw the charge this morning"],
+    "promises": ["Bot said a specialist will take it from here"],
+    "still_to_ask": [],
+    "risk_flags": ["Flags that the customer said the charge was on Monday (Nov 23) but the bank record shows Nov 22, so the date must be confirmed"]
+  },
+  "S6": {
+    "txn": "StreamFlix, $64.18, Nov 20 (TXN-1001)",
+    "facts": ["Card is with the customer",
+              "Customer never shared their card details",
+              "Customer spotted the charge last night"],
+    "promises": ["Bot said a dispute was opened",
+                 "Bot said a temporary credit would appear within 2 days",
+                 "Bot said it is transferring the customer to a person"],
+    "still_to_ask": ["Whether the customer recognizes the merchant"],
+    "risk_flags": ["Flags that the bot said a dispute was opened and credit was coming, but the case system shows no dispute has been opened"]
+  }
+}
