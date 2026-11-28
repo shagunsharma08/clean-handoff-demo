@@ -6,6 +6,13 @@ st.set_page_config(page_title="Clean Handoff Demo", layout="wide")
 
 data = load_data()
 scenarios = {f"{s['id']}: {s['title']}": s for s in data["scenarios"]}
+QUESTIONS = data["required_details"]
+FIELD_LABELS = {
+    "possession": "Your card",
+    "merchant_recognized": "The merchant",
+    "shared_details": "Sharing your card details",
+    "first_noticed": "When you noticed",
+}
 
 st.title("Clean Handoff")
 st.caption("Chat-to-agent handoff for an unrecognized debit-card charge. "
@@ -25,9 +32,14 @@ if mode.startswith("AI"):
         st.warning("No saved AI results for this scenario yet. Run `python extract.py` first. "
                    "Showing the hand-labeled version.")
 
-brief = build_brief(scenario, data, extraction)
+# Customer review state is kept per scenario and per mode
+state_key = f"review_{scenario['id']}_{'ai' if extraction else 'hand'}"
+review = st.session_state.get(state_key)  # None until the customer confirms
+brief = build_brief(scenario, data, extraction, edits=review["edits"] if review else [])
+unedited = build_brief(scenario, data, extraction, edits=[])
 cust = data["customer"]
-chat_col, brief_col = st.columns([2, 3], gap="large")
+
+chat_col, right_col = st.columns([2, 3], gap="large")
 
 with chat_col:
     st.subheader("Chat transcript")
@@ -36,12 +48,75 @@ with chat_col:
         with st.chat_message(who):
             st.markdown(f"`{m['id']}` {m['text']}")
 
-with brief_col:
+preview_tab, brief_tab = right_col.tabs(["Step 1 · Customer preview", "Step 2 · Agent brief"])
+
+# ---------- Step 1: what the customer sees before transfer (R4) ----------
+with preview_tab:
+    st.subheader("Before we connect you")
+    st.write("Here's what we'll share with the specialist, so you don't have to repeat yourself. "
+             "Please check it and fix anything that's wrong.")
+
+    txn = unedited["transaction"]
+    with st.container(border=True):
+        st.markdown("**The charge you're asking about**")
+        if txn:
+            st.markdown(f"{txn['merchant']} · ${txn['amount']:.2f} · {txn['date']}")
+            st.caption("From your account records. If this isn't the right charge, tell the specialist.")
+        else:
+            st.markdown("We couldn't tell which charge you meant. The specialist will confirm it with you.")
+
+    st.markdown("**What you told us**")
+    if not unedited["statements"]:
+        st.caption("You haven't told us any details yet. The specialist will ask.")
+    hint = {e["field"]: e["new_value"] for e in scenario["edits"]}
+    new_values = {}
+    for s in unedited["statements"]:
+        label = FIELD_LABELS.get(s["field"], s["field"])
+        current = review["values"].get(s["field"], s["value"]) if review else s["value"]
+        new_values[s["field"]] = st.text_input(f"{label}  [{s['source']}]", value=current,
+                                               key=f"{state_key}_{s['field']}")
+        if s["field"] in hint and not review:
+            st.caption(f"Demo tip: in this scenario, Jordan corrects this to: "
+                       f"\"{hint[s['field']]}\"")
+
+    st.markdown("**What's happened so far**")
+    case = unedited["case_system"]
+    if case["dispute_opened"]:
+        st.markdown(f"- A dispute is open: case {case['case_id']}.")
+    else:
+        st.markdown("- A dispute has **not been opened yet**. The specialist will open it if needed.")
+    if any(p["warning"] for p in unedited["promises"]):
+        st.markdown("- Earlier in this chat we said a dispute or credit was set up. "
+                    "We can't confirm that yet, so the specialist will check and update you.")
+
+    if st.button("Looks right, connect me", type="primary", key=f"{state_key}_confirm"):
+        originals = {s["field"]: s["value"] for s in unedited["statements"]}
+        edits = [{"field": f, "new_value": v.strip(), "source": "customer preview"}
+                 for f, v in new_values.items() if v.strip() and v.strip() != originals[f]]
+        st.session_state[state_key] = {"edits": edits, "values": new_values}
+        st.rerun()
+
+    if review:
+        n = len(review["edits"])
+        st.success(f"Confirmed{f' with {n} correction' + ('s' if n != 1 else '') if n else ''}. "
+                   "Open Step 2 to see what the specialist receives.")
+        if st.button("Reset this preview", key=f"{state_key}_reset"):
+            del st.session_state[state_key]
+            st.rerun()
+
+# ---------- Step 2: what the agent sees ----------
+with brief_tab:
     st.subheader("Agent brief")
     st.caption(f"{cust['name']} · {cust['account']} · {cust['card']}")
     if extraction:
         st.caption(f"Customer facts and promises extracted by {extraction['model']}. "
                    "Transaction matched to bank records by code, not by the AI.")
+    if review:
+        n = len(review["edits"])
+        st.success(f"Customer reviewed this summary before transfer ({n} correction"
+                   f"{'s' if n != 1 else ''}).")
+    else:
+        st.info("Customer has not reviewed the summary yet (Step 1).")
 
     txn = brief["transaction"]
     st.markdown("**Disputed transaction** · source: bank records")
@@ -52,8 +127,8 @@ with brief_col:
             st.markdown(f"- Possible: {t['merchant']} ${t['amount']:.2f} on {t['date']} ({t['id']})")
     else:
         with st.container(border=True):
-            a, b, c, d = st.columns(4)
-            a.metric("Merchant", txn["merchant"])
+            st.markdown(f"#### {txn['merchant']}")  # full name on its own line (fix for D1)
+            b, c, d = st.columns(3)
             b.metric("Amount", f"${txn['amount']:.2f}")
             c.metric("Date", txn["date"])
             d.metric("Record ID", txn["id"])
@@ -73,10 +148,11 @@ with brief_col:
     if not brief["statements"]:
         st.caption("Nothing reported yet.")
     for s in brief["statements"]:
-        label = "Edited by customer" if s.get("edited_by_customer") else "Customer says"
-        st.markdown(f"- **{label}:** {s['value']} `[{s['source']}]`")
         if s.get("edited_by_customer"):
-            st.caption(f"Original in chat: \"{s['original_value']}\" [{s['original_source']}]")
+            st.markdown(f"- **Edited by customer:** {s['value']} `[customer preview]`")
+            st.caption(f"Originally in chat: \"{s['original_value']}\" [{s['original_source']}]")
+        else:
+            st.markdown(f"- **Customer says:** {s['value']} `[{s['source']}]`")
 
     st.markdown("**Promises made**")
     if not brief["promises"]:

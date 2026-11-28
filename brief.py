@@ -98,8 +98,12 @@ def match_transaction(transactions, described):
     return None, candidates
 
 
-def build_brief(scenario, data, extraction=None):
-    """extraction=None uses the hand-labeled scenario (slice 1); otherwise AI output (slice 2)."""
+def build_brief(scenario, data, extraction=None, edits=None):
+    """extraction=None uses the hand-labeled scenario (slice 1); otherwise AI output (slice 2).
+
+    edits: corrections the customer made in the preview (slice 3).
+    None falls back to the scenario's scripted edits.
+    """
     if extraction is None:
         txn = find_transaction(data["transactions"], scenario["selected_txn"])
         statements_in = scenario["customer_statements"]
@@ -116,7 +120,7 @@ def build_brief(scenario, data, extraction=None):
         if txn is None and claims.get("date") and len(unmatched) == 1:
             txn = unmatched[0]
 
-    statements = apply_edits(statements_in, scenario["edits"])
+    statements = apply_edits(statements_in, scenario["edits"] if edits is None else edits)
     return {
         "transaction": txn,
         "unmatched_candidates": unmatched if txn is None else [],
